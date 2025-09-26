@@ -434,40 +434,40 @@ bool waitForSerial(unsigned long timeOut)
 // pins should be connected as described above
 void analogueOut(int channel, byte msb, byte lsb) 
 {
-   // 选择DAC
+   // Select DAC
 
-    // 配置通道
+    // Configure Channel
     msb &= B00001111;
     if (channel == 0){
-        digitalWrite(CS1, LOW);  // 激活 DAC 1
-        digitalWrite(CS2, HIGH); // 确保 DAC 2 不被激活
-        msb |= B10000000; // 选择通道 A
+        digitalWrite(CS1, LOW);  // Activate DAC 1
+        digitalWrite(CS2, HIGH); // 
+        msb |= B10000000; // 
         }
     else if (channel == 1){
-        digitalWrite(CS1, LOW);  // 激活 DAC 2
-        digitalWrite(CS2, HIGH); // 确保 DAC 2 不被激活
-        msb &= B00001111; // 选择通道 A
+        digitalWrite(CS1, LOW);  // Activate DAC 2
+        digitalWrite(CS2, HIGH); // 
+        msb &= B00001111; // 
         }
-    // 其他通道选择逻辑
+    // Alternative Channel Selection Logic
     else if (channel == 2){
-        digitalWrite(CS1, HIGH);  // 激活 DAC 3
-        digitalWrite(CS2, LOW); // 确保 DAC 2 不被激活
-        msb |= B10000000; // 选择通道 A
+        digitalWrite(CS1, HIGH);  // Activate DAC 3
+        digitalWrite(CS2, LOW); // 
+        msb |= B10000000; // 
         }
     else if (channel == 3){
-        digitalWrite(CS1, HIGH);  // 激活 DAC 4
-        digitalWrite(CS2, LOW); // 确保 DAC 2 不被激活
-        msb &= B00001111; // 选择通道 A
+        digitalWrite(CS1, HIGH);  // Activate DAC 4
+        digitalWrite(CS2, LOW); //
+        msb &= B00001111; // 
     }
-    // 发送数据
+    // send data
     shiftOut(dataPin, clockPin, MSBFIRST, msb);
     shiftOut(dataPin, clockPin, MSBFIRST, lsb);
 
-    // 结束传输
+    // End Transmission
     digitalWrite(clockPin, HIGH);
     digitalWrite(clockPin, LOW);
 
-    // 停用所有DAC
+    // Deactivate all DACs
     digitalWrite(CS1, HIGH);
     digitalWrite(CS2, HIGH);
 }
